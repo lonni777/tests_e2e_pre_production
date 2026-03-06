@@ -5,5 +5,5 @@ playwright-report
 .vscode
 .idea
 .env
-auth/
+/auth/
 
