@@ -91,6 +91,20 @@ npx playwright codegen --load-storage=auth/ms-auth-state.json https://ppstg.kast
 npx playwright codegen --load-storage=auth/ms-auth-state.json --save-storage=auth/ms-auth-state.json https://ppstg.kasta.ua/
 ```
 
+### Запуск тестів з відкритим браузером
+
+**Правило:** коли користувач просить запустити тести «з відкритим браузером» або `--headed`, запускати **тільки Chromium** (`--project=chromium`), без Firefox і WebKit.
+
+```bash
+npx playwright test -g "назва тесту" --headed --project=chromium
+```
+
+### Оновлення статусу тестів
+
+**Правило:** після кожного виконання тестів (прогону) агент ОБОВʼЯЗКОВО оновлює `docs/test-suites-status.md`:
+- статус (✅ PASSED / ❌ FAILED / ⏭️ SKIPPED);
+- час виконання кожного тесту (з виводу Playwright).
+
 ### Чекліст перед додаванням нового тесту (для агентів)
 
 - [ ] Чи існує вже page object для цієї області? Якщо так – перевикористай його.

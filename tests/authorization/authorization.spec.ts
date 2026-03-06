@@ -3,6 +3,8 @@ import { AuthorizationPage } from '../../src/pages/auth/AuthorizationPage';
 import { env } from '../../src/config/env';
 
 test.describe('Авторизація', () => {
+  test.setTimeout(120_000); // goto може тривати до 90 с
+
   test('Авторизація з валідними email і паролем', async ({ page }) => {
     const authPage = new AuthorizationPage(page);
 
@@ -16,46 +18,65 @@ test.describe('Авторизація', () => {
   // Наступні тести відповідають ручним тест-кейсам із Zephyr.
   // Поки що це скелети, які будемо поступово реалізовувати.
 
-  test.skip('Заблокований користувач не може авторизуватися', async ({ page }) => {
+  test('Заблокований користувач не може авторизуватися', async ({ page }) => {
     const authPage = new AuthorizationPage(page);
 
     await authPage.goto();
-    // TODO: використати дані заблокованого користувача з env і перевірити коректне повідомлення про помилку.
+    if (await authPage.isLoggedIn()) {
+      await authPage.logout();
+    }
+    await authPage.login(env.blockedUserLogin, env.blockedUserPassword);
+    await authPage.expectLoginError();
   });
 
-  test.skip('Невдала авторизація з невалідним email', async ({ page }) => {
+  test('Невдала авторизація з невалідним логіном', async ({ page }) => {
     const authPage = new AuthorizationPage(page);
 
     await authPage.goto();
-    // TODO: спробувати авторизуватися з невалідним email і валідним паролем, перевірити помилку.
+    if (await authPage.isLoggedIn()) {
+      await authPage.logout();
+    }
+    await authPage.login(env.invalidUserLogin, env.existingUserPassword);
+    await authPage.expectUserNotFoundError();
   });
 
-  test.skip('Невдала авторизація з невалідним паролем', async ({ page }) => {
+  test('Невдала авторизація з невалідним паролем', async ({ page }) => {
     const authPage = new AuthorizationPage(page);
 
     await authPage.goto();
-    // TODO: спробувати авторизуватися з валідним email та невалідним паролем, перевірити помилку.
+    if (await authPage.isLoggedIn()) {
+      await authPage.logout();
+    }
+    await authPage.login(env.validUserLogin, env.invalidPassword);
+    await authPage.expectLoginError();
   });
 
-  test.skip('Невдала авторизація з порожніми полями', async ({ page }) => {
+  test('Невдала авторизація з порожніми полями', async ({ page }) => {
     const authPage = new AuthorizationPage(page);
 
     await authPage.goto();
-    // TODO: надіслати порожню форму та перевірити валідаційні повідомлення.
+    if (await authPage.isLoggedIn()) {
+      await authPage.logout();
+    }
+    await authPage.submitEmptyForm();
+    await authPage.expectEmptyFieldsError();
   });
 
   test.skip('Сценарій відновлення паролю', async ({ page }) => {
+    // Не автоматизуємо: потрібен доступ до БД для зміни даних і відтворення сценарію.
     const authPage = new AuthorizationPage(page);
-
     await authPage.goto();
-    // TODO: реалізувати сценарій відновлення паролю згідно з ручним тест-кейсом.
   });
 
-  test.skip('Видалений користувач не може авторизуватися', async ({ page }) => {
+  test('Видалений користувач не може авторизуватися', async ({ page }) => {
     const authPage = new AuthorizationPage(page);
 
     await authPage.goto();
-    // TODO: використати дані видаленого користувача з env і перевірити коректне повідомлення про помилку.
+    if (await authPage.isLoggedIn()) {
+      await authPage.logout();
+    }
+    await authPage.login(env.deletedUserLogin, env.deletedUserPassword);
+    await authPage.expectUserNotFoundError();
   });
 });
 

@@ -40,8 +40,8 @@ npm run test:ui      # Playwright UI mode
 
 ### Структура проєкту (загалом)
 
-- `tests/` – файли з тестами (розбиті за фічами / доменами);
-- `src/pages/` – page objects (POM/ROM – сторінки та компоненти);
+- `tests/` – файли з тестами (authorization, brand);
+- `src/pages/` – page objects (auth, brand);
 - `src/locators/` – локатори елементів інтерфейсу, винесені з page objects;
 - `src/config/env.ts` – робота зі змінними оточення та секретами;
 - `test-results/` – артефакти прогонів (трейси, скріншоти, відео).
