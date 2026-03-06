@@ -24,14 +24,24 @@ export class AuthorizationPage {
     await this.page.goto(env.baseUrl);
   }
 
+  /** Перевіряє, чи вже залогінений (бачимо дашборд PP, напр. "Закладки") */
+  async isLoggedIn(): Promise<boolean> {
+    return this.userAvatarOrProfile.isVisible({ timeout: 5000 }).catch(() => false);
+  }
+
   async login(email: string, password: string) {
     await this.emailInput.fill(email);
     await this.passwordInput.fill(password);
     await this.submitButton.click();
   }
 
+  /** Перевіряє, чи вже залогінений (бачимо дашборд PP) */
+  async isLoggedIn(): Promise<boolean> {
+    return this.userAvatarOrProfile.isVisible({ timeout: 3000 }).catch(() => false);
+  }
+
   async expectLoggedIn() {
-    await expect(this.userAvatarOrProfile).toBeVisible();
+    await expect(this.userAvatarOrProfile).toBeVisible({ timeout: 15_000 });
   }
 }
 

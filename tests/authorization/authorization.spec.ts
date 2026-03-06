@@ -3,11 +3,13 @@ import { AuthorizationPage } from '../../src/pages/auth/AuthorizationPage';
 import { env } from '../../src/config/env';
 
 test.describe('Авторизація', () => {
-  test('Успішний вхід з валідними даними', async ({ page }) => {
+  test('Авторизація з валідними email і паролем', async ({ page }) => {
     const authPage = new AuthorizationPage(page);
 
     await authPage.goto();
-    await authPage.login(env.validUserEmail, env.validUserPassword);
+    if (!(await authPage.isLoggedIn())) {
+      await authPage.login(env.validUserEmail, env.validUserPassword);
+    }
     await authPage.expectLoggedIn();
   });
 

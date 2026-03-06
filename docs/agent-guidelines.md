@@ -75,6 +75,22 @@
   - розташування: `src/locators/<area>/<page>.locators.ts`;
   - приклад: `src/locators/auth/authorizationPage.locators.ts`.
 
+### Рекордер Playwright (codegen)
+
+**Правило:** коли користувач просить запустити рекордер, запускати його з уже збереженою сесією (як у першому тесті), щоб не проходити Microsoft‑авторизацію заново.
+
+Команда:
+
+```bash
+npx playwright codegen --load-storage=auth/ms-auth-state.json https://ppstg.kasta.ua/
+```
+
+Якщо потрібно також зберегти оновлену сесію після дій:
+
+```bash
+npx playwright codegen --load-storage=auth/ms-auth-state.json --save-storage=auth/ms-auth-state.json https://ppstg.kasta.ua/
+```
+
 ### Чекліст перед додаванням нового тесту (для агентів)
 
 - [ ] Чи існує вже page object для цієї області? Якщо так – перевикористай його.
